@@ -50,7 +50,7 @@
             cursor: pointer;
             letter-spacing: 0.1em;
         }
-        .btn-primary:hover { background: #FFD340; transform: translateY(-2px); shadow: 0 10px 20px rgba(255, 211, 64, 0.2); }
+        .btn-primary:hover { background: #FFD340; transform: translateY(-2px); box-shadow: 0 10px 20px rgba(255, 211, 64, 0.2); }
         .btn-primary:active { transform: scale(0.98); }
 
         .label-text {
@@ -70,7 +70,7 @@
     <script type="text/babel">
         const { useState, useEffect } = React;
 
-        // Configuration synchronized with your index.html
+        // Production Configuration for Mural Me Portal
         const firebaseConfig = {
             apiKey: "AIzaSyCyFc3BnS4syb-M4ixVi0XCC183yqjaR6I",
             authDomain: "mural-me-portal.firebaseapp.com",
@@ -112,7 +112,7 @@
                     // Ensure authenticated session
                     if (!auth.currentUser) await auth.signInAnonymously();
 
-                    // Push to Cloud
+                    // Push to Cloud (writes to top-level "walls" collection)
                     await db.collection('walls').doc(wallId)
                             .set({ ...formData, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
 
@@ -135,7 +135,7 @@
                         <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center shadow-[0_10px_30px_rgba(255,255,255,0.1)]">
                             <img src="https://i.ibb.co/3mLxZRz5/logo.png" className="w-10 contrast-125" alt="Logo" />
                         </div>
-                        <div>
+                        <div className="text-left">
                             <h1 className="text-4xl font-black uppercase tracking-tighter italic text-[#00AEEF] leading-none">Admin Foundry</h1>
                             <p className="text-[10px] font-bold uppercase tracking-widest text-zinc-500 mt-2">Design & Deployment Control</p>
                         </div>
@@ -144,7 +144,7 @@
                     <form onSubmit={saveWall} className="glass p-8 md:p-12 rounded-[3rem] space-y-10 shadow-2xl">
                         <div className="grid md:grid-cols-2 gap-8 text-left">
                             <div>
-                                <label className="label-text">Wall ID (No spaces, e.g. king-office)</label>
+                                <label className="label-text">Wall ID (Used in URL, e.g. king-office)</label>
                                 <input 
                                     value={wallId} 
                                     onChange={e => setWallId(e.target.value.toLowerCase().replace(/\s+/g, '-'))} 
@@ -205,7 +205,7 @@
                         </div>
 
                         <div className="space-y-6 text-left border-t border-white/5 pt-8">
-                            <label className="label-text">Visual Asset Link (Mural Image)</label>
+                            <label className="label-text">Visual Asset Link (Mural Image URL)</label>
                             <input 
                                 value={formData.muralImage} 
                                 onChange={e => setFormData({...formData, muralImage: e.target.value})} 
