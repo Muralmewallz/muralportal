@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mural Me | Admin Foundry</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <style>body{background:#000;color:#fff;font-family:sans-serif;}input,textarea{background:#111!important;border:1px solid #222!important;color:#fff!important;padding:15px;border-radius:12px;width:100%;font-size:14px;}</style>
+</head>
+<body class="p-6 md:p-12">
+    <div id="root"></div>
+    <script type="text/babel">
+        const { useState } = React;
+        const firebaseConfig = {
+          apiKey: "AIzaSyCyFc3BnS4syb-M4ixVi0XCC183yqjaR6I",
+          authDomain: "mural-me-portal.firebaseapp.com",
+          projectId: "mural-me-portal",
+          storageBucket: "mural-me-portal.firebasestorage.app",
+          messagingSenderId: "81564376360",
+          appId: "1:81564376360:web:41546fd9e716c460a8041d"
+        };
+        const App = () => {
+            const [id, setId] = useState('');
+            const [form, setForm] = useState({ clientName: '', highImpactMission: 'My Mission', myWhyTitle: 'The Anchor', myWhyNarrative: '', muralImage: 'https://i.ibb.co/spRgwjN8/grraphicofwall.jpg', milestones: [{label:'Discovery',completed:true},{label:'Ignition',completed:false},{label:'Expansion',completed:false}] });
+            const save = async () => {
+                if(!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+                await firebase.auth().signInAnonymously();
+                await firebase.firestore().collection('walls').doc(id).set(form);
+                alert("SUCCESS: Wall is live on the cloud!");
+            };
+            return (
+                <div className="max-w-md mx-auto space-y-8">
+                    <h1 className="text-3xl font-black text-[#00AEEF] uppercase italic text-left">Admin Foundry</h1>
+                    <div className="space-y-4 bg-zinc-900/30 p-8 rounded-[2.5rem] border border-white/5 text-left">
+                        <label className="text-[10px] font-black uppercase text-zinc-500">Wall ID (Used in URL)</label>
+                        <input placeholder="e.g. smith-office" onChange={e=>setId(e.target.value)} />
+                        
+                        <label className="text-[10px] font-black uppercase text-zinc-500">Client Name</label>
+                        <input placeholder="Antony King" onChange={e=>setForm({...form, clientName:e.target.value})} />
+                        
+                        <label className="text-[10px] font-black uppercase text-zinc-500">Mission Title</label>
+                        <input placeholder="Mission Title" onChange={e=>setForm({...form, highImpactMission:e.target.value})} />
+                        
+                        <label className="text-[10px] font-black uppercase text-zinc-500">The Why Story</label>
+                        <textarea placeholder="Paste the narrative here..." rows="5" onChange={e=>setForm({...form, myWhyNarrative:e.target.value})}></textarea>
+                        
+                        <button onClick={save} className="w-full py-6 bg-[#00AEEF] text-black font-black uppercase rounded-2xl shadow-xl hover:bg-[#FFD340] transition-all">Push to Cloud</button>
+                    </div>
+                </div>
+            );
+        };
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
